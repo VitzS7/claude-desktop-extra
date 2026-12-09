@@ -43,10 +43,16 @@ A branch é refeita a partir do `master` do upstream a cada nova versão do Clau
 
 ## Desinstalar (voltar ao oficial do Extra)
 
-Reinstale o pacote do repositório do Extra, que sobrescreve este:
+O `claude-desktop-extra` oficial vem do AUR, não dos repositórios do pacman, então `pacman -S` não acha. Reinstale pelo helper do AUR:
 
 ```bash
-sudo pacman -S claude-desktop-extra
+yay -S claude-desktop-extra
+```
+
+ou, sem rebuild, o pacote que o helper deixou em cache:
+
+```bash
+sudo pacman -U ~/.cache/yay/claude-desktop-extra/claude-desktop-extra-<versão>-x86_64.pkg.tar.zst
 ```
 
 As configurações ficam em `~/.config/Claude*/claude-desktop-extra.json`. A chave `codeSessionInstructions` é ignorada pelo pacote oficial enquanto o PR não entra.
